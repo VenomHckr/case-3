@@ -1,0 +1,92 @@
+{% load static %}  
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Приветствие</title>
+    <style>
+        body {
+            background-color: rgb(255, 255, 255, 0.2);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url("{% static 'background.jpg' %}?v=1");
+            background-blend-mode: overlay; 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #FA58FA;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            background-color: #523375;
+            color: white;
+            padding: 14px 20px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #F39BF9;
+        }
+        .message {
+            font-family: 'Caveat', cursive;
+            color: #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    {% if greeting %}
+        <div class="container" style="margin-bottom: 20px; padding: 20px; width: 700px;background-color: rgb(255, 255, 255, 0.5);">
+            <div class="message" style="font-size: 24px; color: #333; font-weight: 1000px;">
+                {{ greeting }}
+            </div>
+        </div>
+    {% endif %}
+    <div class="container" style ="background-color: rgb(255, 255, 255, 0.2);">
+        <h1>Введите ваше имя</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Ваше имя">
+            <button type="submit">Submit</button>
+        </form>
+
+        {% if error %}
+            <div class="error" style="color: #7400da; font-size: 18px; margin-top: 24px; font-weight: bold;">{{ error }}</div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
